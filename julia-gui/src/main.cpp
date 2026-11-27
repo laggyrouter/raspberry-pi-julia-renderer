@@ -8,6 +8,7 @@
 #include <QSlider>
 #include <QAbstractSlider>
 #include <QHBoxLayout>
+#include <QFrame>
 #include <QMouseEvent>
 #include <functional>
 
@@ -38,12 +39,105 @@ int main(int argc, char *argv[])
     QWidget *central = new QWidget();
     QVBoxLayout *layout = new QVBoxLayout(central);
 
+    QWidget *menuOverlay = new QWidget(central);
+    menuOverlay->setStyleSheet(
+        "background-color: rgba(10, 15, 30, 255);"
+    );
+    menuOverlay->setGeometry(central->rect());
+    menuOverlay->raise();
+    menuOverlay->hide();
+
+    QVBoxLayout *menuLayout = new QVBoxLayout(menuOverlay);
+    menuLayout->setAlignment(Qt::AlignCenter);
+
+    //Menu panel
+    QFrame *menuPanel = new QFrame(menuOverlay);
+    menuPanel->setFixedWidth(300);
+    menuPanel->setStyleSheet(
+        "QFFrame {"
+        "background-color: #172235;"
+        "border: 1px solid #00e5ff;"
+        "border-radius: 12px;"
+        "}"
+    );
+
+    QVBoxLayout *panelLayout = new QVBoxLayout(menuPanel);
+    panelLayout->setSpacing(15);
+
+    QLabel *menuTitle = new QLabel("CONTROL CENTER");
+    menuTitle->setAlignment(Qt::AlignCenter);
+    menuTitle->setStyleSheet(
+        "color: #00e5ff;"
+        "font-size: 20px;"
+        "font-weight: bold;"
+    );
+
+    panelLayout->addWidget(menuTitle);
+
+    //Menu buttons
+    QPushButton *paletteButton = new QPushButton("Color Palettes");
+    QPushButton *benchmarkButton = new QPushButton("Benchmark Lab");
+    QPushButton *exploreButton = new QPushButton("Explore Mode");
+
+    QString menuButtonStyle =
+        "QPushButton {"
+        "background-color: #223148:"
+        "color: #00e5ff;"
+        "font-size: 16px"
+        "font-weight: bold;"
+        "padding: 12px;"
+        "border: 1px solid #34516b;"
+        "border-radius: 8px;"
+        "}"
+        "QPushButton:hover {"
+        "background-color: #304966;"
+        "}";
+
+    paletteButton->setStyleSheet(menuButtonStyle);
+    benchmarkButton->setStyleSheet(menuButtonStyle);
+    exploreButton->setStyleSheet(menuButtonStyle);
+
+    panelLayout->addWidget(paletteButton);
+    panelLayout->addWidget(benchmarkButton);
+    panelLayout->addWidget(exploreButton);
+
+    menuLayout->addWidget(menuPanel);
+
     QLabel *title = new QLabel("JULIA SET RENDERER");
     title->setAlignment(Qt::AlignCenter);
     title->setStyleSheet(
         "color: #00e5ff;"
         "font-size: 24px;"
         "font-weight: bold;"
+    );
+
+    //Header with menu button
+    QHBoxLayout *headerLayout = new QHBoxLayout();
+
+    QPushButton *menuButton = new QPushButton("MENU");
+    menuButton->setFixedSize(90, 40);
+    menuButton->setStyleSheet(
+        "QPushButton {"
+        "background-color: #223148;"
+        "color: #00e5ff;"
+        "font-size: 24px;"
+        "border: 1px solid #34516b;"
+        "border-radius: 8px;"
+        "}"
+        "QPushButton:hover {"
+        "background-color: #304966;"
+        "}"
+    );
+
+    headerLayout->addStretch();
+    headerLayout->addWidget(menuButton);
+
+    QObject::connect(menuButton, &QPushButton::clicked,
+        &window, [&]() {
+            menuOverlay->setGeometry(central->rect());
+            menuOverlay->raise();
+            menuOverlay->show();
+        }
     );
 
     ClickableLabel *imageLabel = new ClickableLabel();
@@ -198,6 +292,7 @@ int main(int argc, char *argv[])
 
 
     layout->addWidget(title);
+    layout->addLayout(headerLayout);
     layout->addWidget(imageLabel);
     layout->addLayout(controls);
     layout->addLayout(realControls);
