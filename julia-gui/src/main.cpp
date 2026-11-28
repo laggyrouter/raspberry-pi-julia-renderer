@@ -104,6 +104,7 @@ int main(int argc, char *argv[])
     QPushButton *emeraldPaletteButton = new QPushButton("Emerald");
     QPushButton *nebulaPaletteButton = new QPushButton("Nebula");
     QPushButton *infernoPaletteButton = new QPushButton("Inferno");
+    QPushButton *galaxyPaletteButton = new QPushButton("Galaxy");
     QPushButton *paletteBackButton = new QPushButton("Back");
 
     paletteLayout->addWidget(paletteTitle);
@@ -111,6 +112,7 @@ int main(int argc, char *argv[])
     paletteLayout->addWidget(emeraldPaletteButton);
     paletteLayout->addWidget(nebulaPaletteButton);
     paletteLayout->addWidget(infernoPaletteButton);
+    paletteLayout->addWidget(galaxyPaletteButton);
     paletteLayout->addWidget(paletteBackButton);
 
     menuPages->addWidget(mainMenuPage);
@@ -313,6 +315,14 @@ int main(int argc, char *argv[])
     QObject::connect(infernoPaletteButton, &QPushButton::clicked,
         &window, [&]() {
             params.palette = ColorPalette::Inferno;
+            updateFractal();
+            menuOverlay->hide();
+        }
+    );
+
+    QObject::connect(galaxyPaletteButton, &QPushButton::clicked,
+        &window, [&]() {
+            params.palette = ColorPalette::Galaxy;
             updateFractal();
             menuOverlay->hide();
         }

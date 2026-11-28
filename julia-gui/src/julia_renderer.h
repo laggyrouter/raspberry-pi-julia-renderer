@@ -8,7 +8,8 @@ enum class ColorPalette {
     ElectricBlue,
     Emerald,
     Nebula,
-    Inferno
+    Inferno,
+    Galaxy
 };
 
 struct JuliaParameters {

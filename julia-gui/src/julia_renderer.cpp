@@ -73,12 +73,15 @@ JuliaParameters &params)
 
             QRgb color;
 
-            if (iterations == params.maxIterations) {
-                row[x] = qRgb(3, 4, 12);
+            const int backgroundCutoff = 20;
+
+            if (iterations == params.maxIterations ||
+                iterations <= backgroundCutoff) {
+                color = qRgb(3, 4, 12);
             }
             else {
-                double t = static_cast<double>(iterations) /
-                    params.maxIterations;
+                double t = static_cast<double>(iterations - backgroundCutoff) /
+                   (params.maxIterations - backgroundCutoff);
 
                 int red = 0;
                 int green = 0;
@@ -109,6 +112,15 @@ JuliaParameters &params)
                     green = static_cast<int>(5 + 155 * t);
                     blue = static_cast<int>(2 + 35 * t);
                     break;
+
+                case ColorPalette::Galaxy: {
+                    int hue = static_cast<int>(t * 360) % 360;
+                    QColor rainbow = QColor::fromHsv(hue, 255, 255);
+
+                    red = rainbow.red();
+                    green = rainbow.green();
+                    blue = rainbow.blue();
+                    break;
                 }
 
                 color = qRgb(red, green, blue);
@@ -117,6 +129,6 @@ JuliaParameters &params)
         row[x] = color;
             }
         }
-
+    }
     return image;
 }
