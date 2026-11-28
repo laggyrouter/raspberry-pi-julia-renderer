@@ -12,8 +12,10 @@
 #include <QFrame>
 #include <QMouseEvent>
 #include <functional>
+#include <QCoreApplication>
 
 #include "julia_renderer.h"
+#include "benchmark.h"
 
 class ClickableLabel : public QLabel {
 public:
@@ -92,6 +94,44 @@ int main(int argc, char *argv[])
     QWidget *palettePage = new QWidget();
     QVBoxLayout *paletteLayout = new QVBoxLayout(palettePage);
 
+    QWidget *benchmarkPage = new QWidget();
+    QVBoxLayout *benchmarkLayout = new
+    QVBoxLayout(benchmarkPage);
+
+    QLabel *benchmarkTitle = new QLabel("THREAD PERFORMANCE TEST");
+    benchmarkTitle->setAlignment(Qt::AlignCenter);
+    benchmarkTitle->setStyleSheet(
+        "color: #00e5ff;"
+        "font-size: 18px;"
+        "font-weight: bold;"
+    );
+
+    QLabel *benchmarkStatus = new QLabel(
+        "Test rendering performance"
+    );
+    benchmarkStatus->setAlignment(Qt::AlignCenter);
+
+    QPushButton *runBenchmarkButton = new
+    QPushButton("Run Benchmark");
+
+    QPushButton *benchmarkBackButton = new
+    QPushButton("Back");
+
+    QLabel *benchmarkResults = new QLabel(
+        "No benchmark results yet."
+    );
+    benchmarkResults->setAlignment(Qt::AlignCenter);
+    benchmarkResults->setStyleSheet(
+        "color: white;"
+        "font-size: 14px;"
+    );
+
+    benchmarkLayout->addWidget(benchmarkTitle);
+    benchmarkLayout->addWidget(benchmarkStatus);
+    benchmarkLayout->addWidget(runBenchmarkButton);
+    benchmarkLayout->addWidget(benchmarkBackButton);
+    benchmarkLayout->addWidget(benchmarkResults);
+
     QLabel *paletteTitle = new QLabel("SELECT COLOR PALETTE");
     paletteTitle->setAlignment(Qt::AlignCenter);
     paletteTitle->setStyleSheet(
@@ -117,6 +157,7 @@ int main(int argc, char *argv[])
 
     menuPages->addWidget(mainMenuPage);
     menuPages->addWidget(palettePage);
+    menuPages->addWidget(benchmarkPage);
 
     panelLayout->addWidget(menuPages);
 
@@ -148,6 +189,21 @@ int main(int argc, char *argv[])
             menuPages->setCurrentWidget(mainMenuPage);
         }
     );
+
+    QObject::connect(benchmarkButton,
+    &QPushButton::clicked,
+        &window, [&]() {
+            menuPages->setCurrentWidget(benchmarkPage);
+        }
+    );
+
+    QObject::connect(benchmarkBackButton,
+    &QPushButton::clicked,
+        &window, [&]() {
+            menuPages->setCurrentWidget(mainMenuPage);
+        }
+    );
+
     QString menuButtonStyle =
         "QPushButton {"
         "background-color: #223148;"
@@ -269,6 +325,34 @@ int main(int argc, char *argv[])
 
         zoomLabel->setText(QString("Zoom: %1x").arg(params.zoom, 0, 'f', 1));
     };
+
+    QObject::connect(runBenchmarkButton,
+    &QPushButton::clicked,
+           &window, [&]() {
+
+            benchmarkStatus->setText("Benchmark running...");
+
+            QCoreApplication::processEvents();
+
+            auto results = Benchmark::run(params);
+
+            QString output;
+
+            output += "Threads Time(ms) Speedup "
+            "Efficiency\n\n";
+
+            for (const auto &result:results) {
+                output += QString("%1    %2    %3    %4%\n")
+                .arg(result.threadCount)
+                .arg(result.renderTime, 0, 'f', 4)
+                .arg(result.speedup, 0, 'f', 2)
+                .arg(result.efficiency, 0, 'f', 1);
+            }
+
+            benchmarkResults->setText(output);
+            benchmarkStatus->setText("Benchmark complete!");
+    }
+);
 
     imageLabel->onClick = [&] (QPoint pos) {
 

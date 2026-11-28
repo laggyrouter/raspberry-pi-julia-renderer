@@ -31,7 +31,7 @@ class JuliaRenderer
 {
 public:
     static QImage render(const JuliaParameters 
-&params);
+&params, int threadCount = 0);
 };
 
 #endif 

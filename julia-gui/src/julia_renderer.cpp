@@ -32,7 +32,7 @@ static int calculateIterations(
 }
 
 QImage JuliaRenderer::render(const
-JuliaParameters &params)
+JuliaParameters &params, int threadCount)
 {
     QImage image(
         params.width,
@@ -47,7 +47,11 @@ JuliaParameters &params)
     const double viewHeight = 2.7 / params.zoom;
     const double viewWidth = viewHeight * aspectRatio;
 
-    #pragma omp parallel for schedule(static)
+    const int threads = threadCount > 0
+        ? threadCount
+        : omp_get_max_threads();
+
+    #pragma omp parallel for schedule(static) num_threads(threads)
     for (int y = 0; y < params.height; y++) {
 
         QRgb *row = reinterpret_cast<QRgb

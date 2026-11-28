@@ -14,6 +14,8 @@ qt_add_executable(julia_gui
     src/main.cpp
     src/julia_renderer.cpp
     src/julia_renderer.h
+    src/benchmark.cpp
+    src/benchmark.h
 )
 
 target_link_libraries(julia_gui PRIVATE 
