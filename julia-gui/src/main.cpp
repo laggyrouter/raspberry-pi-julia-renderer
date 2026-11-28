@@ -13,6 +13,7 @@
 #include <QMouseEvent>
 #include <functional>
 #include <QCoreApplication>
+#include <QFontDatabase>
 
 #include "julia_renderer.h"
 #include "benchmark.h"
@@ -102,7 +103,7 @@ int main(int argc, char *argv[])
     benchmarkTitle->setAlignment(Qt::AlignCenter);
     benchmarkTitle->setStyleSheet(
         "color: #00e5ff;"
-        "font-size: 18px;"
+        "font-size: 14px;"
         "font-weight: bold;"
     );
 
@@ -121,6 +122,7 @@ int main(int argc, char *argv[])
         "No benchmark results yet."
     );
     benchmarkResults->setAlignment(Qt::AlignCenter);
+    benchmarkResults->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
     benchmarkResults->setStyleSheet(
         "color: white;"
         "font-size: 14px;"
@@ -342,8 +344,8 @@ int main(int argc, char *argv[])
             "Efficiency\n\n";
 
             for (const auto &result:results) {
-                output += QString("%1    %2    %3    %4%\n")
-                .arg(result.threadCount)
+                output += QString("\n%1    %2    %3    %4%\n")
+                .arg(result.threadCount, 8)
                 .arg(result.renderTime, 0, 'f', 4)
                 .arg(result.speedup, 0, 'f', 2)
                 .arg(result.efficiency, 0, 'f', 1);

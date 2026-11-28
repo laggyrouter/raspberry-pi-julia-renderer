@@ -26,6 +26,8 @@ std::vector<BenchmarkResult> Benchmark::run(
 
             auto start = std::chrono::steady_clock::now();
 
+            JuliaRenderer::render(testParams, threads);
+
             auto end = std::chrono::steady_clock::now();
 
             double elapsed =
