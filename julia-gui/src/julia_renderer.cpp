@@ -71,15 +71,50 @@ JuliaParameters &params)
             params.maxIterations
             );
 
+            QRbg color;
+
             if (iterations == params.maxIterations) {
                 row[x] = qRgb(5, 8, 20);
             }
             else {
-                int red = (iterations * 3) % 256;
-                int green = (iterations * 7) % 256;
-                int blue = (iterations * 13) % 256;
+                double t = static_cast<double>(iterations) /
+                    params.maxIterations;
 
-                row[x] = qRgb(red, green, blue);
+                int red = 0;
+                int green = 0;
+                int blue = 0;
+
+                switch (params.palette) {
+
+                case ColorPalette::ElectricBlue:
+                    red = static_cast<int>(20 + 30 * t);
+                    green = static_cast<int>(100 + 155 * t);
+                    blue = 255;
+                    break;
+
+                case ColorPalette::Emerald:
+                    red = static_cast<int>(10 + 40 * t);
+                    green = static_cast<int>(120 + 135 * t);
+                    blue = static_cast<int>(50 + 100 * t);
+                    break;
+
+                case ColorPalette::Nebula:
+                    red = static_cast<int>(100 + 155 * t);
+                    green = static_cast<int>(20 + 80 * t);
+                    blue = static_cast<int>(150 + 105 * t);
+                    break;
+
+                case ColorPalette::Inferno:
+                    red = 255;
+                    green = static_cast<int>(30 + 180 * t);
+                    blue = static_cast<int>(10 + 40 * t);
+                    break;
+                }
+
+                color = qRbg(red, green, blue);
+        }
+
+        row[x] = color;
             }
         }
     }

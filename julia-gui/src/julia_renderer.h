@@ -4,10 +4,19 @@
 
 #include <QImage>
 
+enum class ColorPalette {
+    ElectricBlue,
+    Emerald,
+    Nebula,
+    Inferno
+};
+
 struct JuliaParameters {
     int width = 800;
     int height = 480;
     int maxIterations = 500;
+
+    ColorPalette palette = ColorPalette::ElectricBlue;
 
     double cReal = -0.8;
     double cImag = 0.156;

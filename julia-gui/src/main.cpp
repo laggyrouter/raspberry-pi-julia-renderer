@@ -8,6 +8,7 @@
 #include <QSlider>
 #include <QAbstractSlider>
 #include <QHBoxLayout>
+#include <QStackWidget>
 #include <QFrame>
 #include <QMouseEvent>
 #include <functional>
@@ -83,6 +84,40 @@ int main(int argc, char *argv[])
     QVBoxLayout *panelLayout = new QVBoxLayout(menuPanel);
     panelLayout->setSpacing(15);
 
+    QStackedWidget *menuPages = new QStackedWidget(menuPanel);
+
+    QWidget *mainMenuPage = new QWidget();
+    QVBoxLayout *mainMenuLayout = new QVBoxLauout(mainMenuPage);
+
+    QWidget *palettePage = new QWidget();
+    QVBoxLayout *paletteLayout = new QVBoxLayout(palettePage);
+
+    QLabel *paletteTitle = new QLabel("SELECT COLOR PALETTE");
+    paletteTitle->setAlignment(Qt:;AlignCenter);
+    paletteTitle->setStyleSheet(
+        "color: #00e5ff;"
+        "font-size: 18px;"
+        "font-weight: bold;"
+    );
+
+    QPushButton *bluePaletteButton = new QPushButton("Electric Blue");
+    QPushButton *emeraldPaletteButton = new QPushButton("Emerald");
+    QPushButton *nebulaPaletteButton = new QPushButton("Nebula");
+    QPushButton *infernoPaletteButton = new QPushButton("Inferno");
+    QPushButton *paletteBackButton = new QPushButton("Back");
+
+    paletteLayout->addWidget(paletteTitle);
+    paletteLayout->addWidget(bluePaletteButton);
+    paletteLayout->addWidget(emeraldPaletteButton);
+    paletteLayout->addWidget(nebulaPaletteButton);
+    paletteLayout->addWidget(infernoPaletteButton);
+    paletteLayout->addWidget(paletteBackButton);
+
+    menuPages->addWidget(mainMenuPage);
+    menuPages->addWidget(palettePage);
+
+    panelLayout->addWidget(menuPages);
+
     QLabel *menuTitle = new QLabel("CONTROL CENTER");
     menuTitle->setAlignment(Qt::AlignCenter);
     menuTitle->setStyleSheet(
@@ -98,6 +133,19 @@ int main(int argc, char *argv[])
     QPushButton *benchmarkButton = new QPushButton("Benchmark Lab");
     QPushButton *exploreButton = new QPushButton("Explore Mode");
 
+
+
+    QObject::connect(paletteButton, &QPushButton::clicked,
+        &window, [&]() {
+            menuPages->setCurrentWidget(palettePage);
+        }
+    );
+
+    Qobject::connect(paletteBackButton, &QPushButton::clicked,
+        &window [&]() {
+            menuPages->setCurrentWidget(mainMenuPage);
+        }
+    );
     QString menuButtonStyle =
         "QPushButton {"
         "background-color: #223148:"
@@ -116,9 +164,9 @@ int main(int argc, char *argv[])
     benchmarkButton->setStyleSheet(menuButtonStyle);
     exploreButton->setStyleSheet(menuButtonStyle);
 
-    panelLayout->addWidget(paletteButton);
-    panelLayout->addWidget(benchmarkButton);
-    panelLayout->addWidget(exploreButton);
+    mainMenuLayout->addWidget(paletteButton);
+    mainMenuLayout->addWidget(benchmarkButton);
+    mainMenuLayout->addWidget(exploreButton);
 
     menuLayout->addWidget(menuPanel);
 
