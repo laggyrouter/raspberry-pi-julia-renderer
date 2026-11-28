@@ -1,0 +1,20 @@
+#include <utility>
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+int main() {
+
+    const int WIDTH = 640;
+    const int HEIGHT = 480;
+
+    const int MAX_ITERATIONS = 500;
+
+    std::cout << "Julia Set Renderer\n";
+    std::cout << "Resolution: " << WIDTH
+              << "x" << HEIGHT << "\n";
+    std::cout << "Maximum iterations: "
+              << MAX_ITERATIONS << "\n";
+
+    return 0;
+}

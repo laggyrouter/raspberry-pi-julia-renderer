@@ -71,10 +71,10 @@ JuliaParameters &params)
             params.maxIterations
             );
 
-            QRbg color;
+            QRgb color;
 
             if (iterations == params.maxIterations) {
-                row[x] = qRgb(5, 8, 20);
+                row[x] = qRgb(3, 4, 12);
             }
             else {
                 double t = static_cast<double>(iterations) /
@@ -87,37 +87,36 @@ JuliaParameters &params)
                 switch (params.palette) {
 
                 case ColorPalette::ElectricBlue:
-                    red = static_cast<int>(20 + 30 * t);
-                    green = static_cast<int>(100 + 155 * t);
-                    blue = 255;
+                    red = static_cast<int>(5 + 35 * t);
+                    green = static_cast<int>(20 + 100 * t);
+                    blue = static_cast<int>(55 + 200 * t);
                     break;
 
                 case ColorPalette::Emerald:
-                    red = static_cast<int>(10 + 40 * t);
-                    green = static_cast<int>(120 + 135 * t);
-                    blue = static_cast<int>(50 + 100 * t);
+                    red = static_cast<int>(3 + 35 * t);
+                    green = static_cast<int>(35 + 200 * t);
+                    blue = static_cast<int>(15 + 75 * t);
                     break;
 
                 case ColorPalette::Nebula:
-                    red = static_cast<int>(100 + 155 * t);
-                    green = static_cast<int>(20 + 80 * t);
-                    blue = static_cast<int>(150 + 105 * t);
+                    red = static_cast<int>(25 + 190 * t);
+                    green = static_cast<int>(5 + 55 * t);
+                    blue = static_cast<int>(45 + 205 * t);
                     break;
 
                 case ColorPalette::Inferno:
-                    red = 255;
-                    green = static_cast<int>(30 + 180 * t);
-                    blue = static_cast<int>(10 + 40 * t);
+                    red = static_cast<int>(70 + 185 * t);
+                    green = static_cast<int>(5 + 155 * t);
+                    blue = static_cast<int>(2 + 35 * t);
                     break;
                 }
 
-                color = qRbg(red, green, blue);
+                color = qRgb(red, green, blue);
         }
 
         row[x] = color;
             }
         }
-    }
 
     return image;
 }

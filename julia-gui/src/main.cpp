@@ -8,7 +8,7 @@
 #include <QSlider>
 #include <QAbstractSlider>
 #include <QHBoxLayout>
-#include <QStackWidget>
+#include <QStackedWidget>
 #include <QFrame>
 #include <QMouseEvent>
 #include <functional>
@@ -87,13 +87,13 @@ int main(int argc, char *argv[])
     QStackedWidget *menuPages = new QStackedWidget(menuPanel);
 
     QWidget *mainMenuPage = new QWidget();
-    QVBoxLayout *mainMenuLayout = new QVBoxLauout(mainMenuPage);
+    QVBoxLayout *mainMenuLayout = new QVBoxLayout(mainMenuPage);
 
     QWidget *palettePage = new QWidget();
     QVBoxLayout *paletteLayout = new QVBoxLayout(palettePage);
 
     QLabel *paletteTitle = new QLabel("SELECT COLOR PALETTE");
-    paletteTitle->setAlignment(Qt:;AlignCenter);
+    paletteTitle->setAlignment(Qt::AlignCenter);
     paletteTitle->setStyleSheet(
         "color: #00e5ff;"
         "font-size: 18px;"
@@ -141,14 +141,14 @@ int main(int argc, char *argv[])
         }
     );
 
-    Qobject::connect(paletteBackButton, &QPushButton::clicked,
-        &window [&]() {
+    QObject::connect(paletteBackButton, &QPushButton::clicked,
+        &window, [&]() {
             menuPages->setCurrentWidget(mainMenuPage);
         }
     );
     QString menuButtonStyle =
         "QPushButton {"
-        "background-color: #223148:"
+        "background-color: #223148;"
         "color: #00e5ff;"
         "font-size: 16px;"
         "font-weight: bold;"
@@ -227,11 +227,11 @@ int main(int argc, char *argv[])
 
     //morph controls
     QSlider *realSlider = new QSlider(Qt::Horizontal);
-    realSlider->setRange(-2000, 2000);
+    realSlider->setRange(-1200, 1200);
     realSlider->setValue(-800);
 
     QSlider *imagSlider = new QSlider(Qt::Horizontal);
-    imagSlider->setRange(-2000, 2000);
+    imagSlider->setRange(-1200, 1200);
     imagSlider->setValue(156);
 
     QLabel *realLabel = new QLabel("C Real: -0.800");
@@ -286,6 +286,37 @@ int main(int argc, char *argv[])
         updateFractal();
     };
 
+    QObject::connect(bluePaletteButton, &QPushButton::clicked,
+        &window, [&]() {
+            params.palette = ColorPalette::ElectricBlue;
+            updateFractal();
+            menuOverlay->hide();
+        }
+    );
+
+    QObject::connect(emeraldPaletteButton, &QPushButton::clicked,
+        &window, [&]() {
+            params.palette = ColorPalette::Emerald;
+            updateFractal();
+            menuOverlay->hide();
+        }
+    );
+
+    QObject::connect(nebulaPaletteButton, &QPushButton::clicked,
+        &window, [&]() {
+            params.palette = ColorPalette::Nebula;
+            updateFractal();
+            menuOverlay->hide();
+        }
+    );
+
+    QObject::connect(infernoPaletteButton, &QPushButton::clicked,
+        &window, [&]() {
+            params.palette = ColorPalette::Inferno;
+            updateFractal();
+            menuOverlay->hide();
+        }
+    );
 
     QObject::connect(
         zoomSlider,
