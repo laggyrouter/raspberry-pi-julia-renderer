@@ -113,7 +113,7 @@ JuliaParameters &params)
                     blue = static_cast<int>(2 + 35 * t);
                     break;
 
-                case ColorPalette::Galaxy: {
+                case ColorPalette::Galaxy:
                     int hue = static_cast<int>(t * 360) % 360;
                     QColor rainbow = QColor::fromHsv(hue, 255, 255);
 
@@ -124,11 +124,10 @@ JuliaParameters &params)
                 }
 
                 color = qRgb(red, green, blue);
-        }
+                }
 
-        row[x] = color;
+                 row[x] = color;
             }
         }
-    }
     return image;
 }
