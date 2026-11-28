@@ -28,6 +28,24 @@ override {
     }
 }
 };
+
+class ClickOutsideOverlay : public QWidget {
+    QFrame *panel = nullptr;
+
+public:
+    using QWidget::QWidget;
+
+    void setPanel(QFrame *menuPanel) {
+        panel = menuPanel;
+    }
+
+protected:
+    void mousePressEvent(QMouseEvent *event) override {
+        if (panel && !panel->geometry().contains(event->pos())) {
+            hide();
+        }
+    }
+};
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
@@ -39,9 +57,9 @@ int main(int argc, char *argv[])
     QWidget *central = new QWidget();
     QVBoxLayout *layout = new QVBoxLayout(central);
 
-    QWidget *menuOverlay = new QWidget(central);
+    ClickOutsideOverlay *menuOverlay = new ClickOutsideOverlay(central);
     menuOverlay->setStyleSheet(
-        "background-color: rgba(10, 15, 30, 255);"
+        "background-color: rgba(10, 15, 30, 170);"
     );
     menuOverlay->setGeometry(central->rect());
     menuOverlay->raise();
@@ -52,9 +70,10 @@ int main(int argc, char *argv[])
 
     //Menu panel
     QFrame *menuPanel = new QFrame(menuOverlay);
+    menuOverlay->setPanel(menuPanel);
     menuPanel->setFixedWidth(300);
     menuPanel->setStyleSheet(
-        "QFFrame {"
+        "QFrame {"
         "background-color: #172235;"
         "border: 1px solid #00e5ff;"
         "border-radius: 12px;"
@@ -83,7 +102,7 @@ int main(int argc, char *argv[])
         "QPushButton {"
         "background-color: #223148:"
         "color: #00e5ff;"
-        "font-size: 16px"
+        "font-size: 16px;"
         "font-weight: bold;"
         "padding: 12px;"
         "border: 1px solid #34516b;"
