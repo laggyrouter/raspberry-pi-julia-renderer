@@ -309,7 +309,7 @@ int main(int argc, char *argv[])
         };
 
     QSlider *zoomSlider = new QSlider(Qt::Horizontal);
-    zoomSlider->setRange(10, 100);
+    zoomSlider->setRange(10, 250);
     zoomSlider->setValue(10);
 
     QPushButton *zoomInButton = new QPushButton("+");
