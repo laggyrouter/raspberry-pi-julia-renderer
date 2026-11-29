@@ -286,9 +286,10 @@ int main(int argc, char *argv[])
         {"Twin Vortex", -0.730, -0.181},
         {"Classic Spiral", -0.800, 0.156},
         {"Electric Bloom", 0.285, 0.010},
-        {"Dragon Curve", -0.70176, -0.3842},
-        {"Cosmic Web", -0.123, 0.745},
+        {"Crystal Bloom", -0.54, 0.54},
+        {"Starburst", -0.073, -0.653},
         {"Fractal Garden", -0.400, 0.600}
+    };
 
         int discoveryIndex = 0;
         bool discoveryActive = false;
@@ -306,7 +307,6 @@ int main(int argc, char *argv[])
             ColorPalette::ElectricBlue,
             ColorPalette::Emerald
         };
-    };
 
     QSlider *zoomSlider = new QSlider(Qt::Horizontal);
     zoomSlider->setRange(10, 100);
@@ -393,16 +393,19 @@ int main(int argc, char *argv[])
         const auto &preset =
     discoveryPresets[discoveryIndex];
 
-        params.cReal = preset.cReal
+        params.cReal = preset.cReal;
         params.cImag = preset.cImag;
 
         realSlider->setValue(
+            static_cast<int>(preset.cReal * 1000));
+
+        imagSlider->setValue(
             static_cast<int>(preset.cImag * 1000));
 
         int paletteIndex =
             (discoveryIndex / 2) % discoveryPalettes.size();
 
-        params.palette = dsicoveryPalettes[paletteIndex];
+        params.palette = discoveryPalettes[paletteIndex];
 
         QString paletteName;
 
@@ -446,7 +449,7 @@ int main(int argc, char *argv[])
     QObject::connect(nextButton,
     &QPushButton::clicked,
         &window, [&]() {
-            dsicoveryIndex =
+            discoveryIndex =
                 (discoveryIndex + 1) %
     discoveryPresets.size();
         showDiscoveryPreset();
@@ -494,14 +497,21 @@ int main(int argc, char *argv[])
     &QPushButton::clicked,
         &window, [&]() {
 
-            if (!discoveryAvtive) {
+            if (!discoveryActive) {
                 savedManualParams = params;
                 discoveryActive = true;
                 discoveryIndex = 0;
 
-                controls->hide();
-                realControls->hide();
-                imagControls->hide();
+                zoomOutButton->hide();
+                zoomSlider->hide();
+                zoomInButton->hide();
+                resetButton->hide();
+                zoomLabel->hide();
+
+                realLabel->hide();
+                realSlider->hide();
+                imagLabel->hide();
+                imagSlider->hide();
 
                 discoveryInfo->show();
                 previousButton->show();
@@ -528,9 +538,16 @@ int main(int argc, char *argv[])
                   imagSlider->setValue(
                       static_cast<int>(params.cImag * 1000));
 
-                  controls->show();
-                  realControls->show();
-                  imagControls->show();
+                  zoomOutButton->show();
+                  zoomSlider->show();
+                  zoomInButton->show();
+                  resetButton->show();
+                  zoomLabel->show();
+
+                  realLabel->show();
+                  realSlider->show();
+                  imagLabel->show();
+                  imagSlider->show();
 
                   discoveryInfo->hide();
                   previousButton->hide();
@@ -711,7 +728,7 @@ int main(int argc, char *argv[])
     layout->addLayout(realControls);
     layout->addLayout(imagControls);
     layout->addWidget(discoveryInfo);
-    layout->addWidget(discoveryControls);
+    layout->addLayout(discoveryControls);
 
     updateFractal();
 
