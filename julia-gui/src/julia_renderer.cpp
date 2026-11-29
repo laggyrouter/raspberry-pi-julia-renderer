@@ -4,6 +4,9 @@
 #include <QImage>
 #include <omp.h>
 #include <cmath>
+#include <vector>
+#include <algorithm>
+#include <initializer_list>
 
 static int calculateIterations(
     double x,
@@ -29,6 +32,36 @@ static int calculateIterations(
     }
 
     return iteration;
+}
+
+static QColor gradientColor(
+    double t,
+    std::initializer_list<QColor> stops)
+{
+    t = std::clamp(t, 0.0, 1.0);
+
+    double position = t * (stops.size() - 1);
+    int index = static_cast<int>(position);
+    double blend = position - index;
+
+    if (index >= static_cast<int>(stops.size()) - 1) {
+        return *(stops.end() - 1);
+    }
+
+    const QColor &start = *(stops.begin() + index);
+    const QColor &end = *(stops.begin() + index + 1);
+
+    return QColor(
+        static_cast<int>(start.red() +
+            (end.red() - start.red())
+*blend),
+        static_cast<int>(start.green() +
+        (end.green() -
+start.green()) * blend),
+        static_cast<int>(start.blue() +
+        (end.blue() - start.blue())
+* blend)
+    );
 }
 
 QImage JuliaRenderer::render(const
@@ -87,47 +120,65 @@ JuliaParameters &params, int threadCount)
                 double t = static_cast<double>(iterations - backgroundCutoff) /
                    (params.maxIterations - backgroundCutoff);
 
-                int red = 0;
-                int green = 0;
-                int blue = 0;
+                QColor paletteColor;
 
                 switch (params.palette) {
 
                 case ColorPalette::ElectricBlue:
-                    red = static_cast<int>(5 + 35 * t);
-                    green = static_cast<int>(20 + 100 * t);
-                    blue = static_cast<int>(55 + 200 * t);
+                    paletteColor = gradientColor(t, {
+                        QColor(2, 5, 25),
+                        QColor(5, 35, 110),
+                        QColor(0, 130, 255),
+                        QColor(0, 230, 255),
+                        QColor(210, 250, 255)
+                    });
                     break;
 
                 case ColorPalette::Emerald:
-                    red = static_cast<int>(3 + 35 * t);
-                    green = static_cast<int>(35 + 200 * t);
-                    blue = static_cast<int>(15 + 75 * t);
+                    paletteColor = gradientColor(t, {
+                        QColor(1, 12, 5),
+                        QColor(0, 65, 25),
+                        QColor(0, 150, 75),
+                        QColor(0, 220, 130),
+                        QColor(190, 255, 100)
+                    });
                     break;
 
                 case ColorPalette::Nebula:
-                    red = static_cast<int>(25 + 190 * t);
-                    green = static_cast<int>(5 + 55 * t);
-                    blue = static_cast<int>(45 + 205 * t);
+                    paletteColor = gradientColor(t, {
+                        QColor(12, 2, 30),
+                        QColor(65, 15, 120),
+                        QColor(150, 25, 190),
+                        QColor(240, 55, 160),
+                        QColor(255, 190, 240)
+                    });
                     break;
 
                 case ColorPalette::Inferno:
-                    red = static_cast<int>(70 + 185 * t);
-                    green = static_cast<int>(5 + 155 * t);
-                    blue = static_cast<int>(2 + 35 * t);
+                    paletteColor = gradientColor(t, {
+                        QColor(5, 2, 5),
+                        QColor(65, 0, 10),
+                        QColor(180, 5, 15),
+                        QColor(255, 55, 5),
+                        QColor(255, 145, 15),
+                        QColor(255, 235, 100)
+                    });
                     break;
 
                 case ColorPalette::Galaxy:
-                    int hue = static_cast<int>(t * 360) % 360;
-                    QColor rainbow = QColor::fromHsv(hue, 255, 255);
-
-                    red = rainbow.red();
-                    green = rainbow.green();
-                    blue = rainbow.blue();
+                    paletteColor = gradientColor(t, {
+                        QColor(15, 5, 50),
+                        QColor(65, 15, 160),
+                        QColor(180, 20, 210),
+                        QColor(20, 110, 255),
+                        QColor(0, 220, 210),
+                        QColor(255, 70, 160),
+                        QColor(255, 210, 100)
+                    });
                     break;
                 }
 
-                color = qRgb(red, green, blue);
+                color = paletteColor.rgb();
                 }
 
                  row[x] = color;

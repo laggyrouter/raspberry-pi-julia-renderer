@@ -176,7 +176,7 @@ int main(int argc, char *argv[])
     //Menu buttons
     QPushButton *paletteButton = new QPushButton("Color Palettes");
     QPushButton *benchmarkButton = new QPushButton("Benchmark Lab");
-    QPushButton *exploreButton = new QPushButton("Explore Mode");
+    QPushButton *exploreButton = new QPushButton("Discovery Mode");
 
 
 
